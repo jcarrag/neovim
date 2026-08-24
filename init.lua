@@ -515,11 +515,11 @@ require("dap-python").setup()
 -- conform-nvim
 require("conform").setup({
 	formatters_by_ft = {
-		markdown = { "prettier" },
-		javascript = { "prettier" },
-		javascriptreact = { "prettier" },
-		typescript = { "prettier" },
-		typescriptreact = { "prettier" },
+		markdown = { "oxfmt" },
+		javascript = { "oxfmt" },
+		javascriptreact = { "oxfmt" },
+		typescript = { "oxfmt" },
+		typescriptreact = { "oxfmt" },
 		lua = { "stylua" },
 		python = {
 			"ruff_fix",

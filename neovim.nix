@@ -11,7 +11,7 @@
   vscode-extensions,
   dockerfile-language-server,
   typescript-go,
-  prettier,
+  oxfmt,
   pyright,
   ruff,
   eslint,
@@ -34,7 +34,7 @@ let
   buildInputs = [
     vscode-js-debug
     vscode-extensions.ms-vscode.cpptools
-    prettier
+    oxfmt
     ruff
     eslint
     rust-analyzer
