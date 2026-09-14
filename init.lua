@@ -516,10 +516,10 @@ require("dap-python").setup()
 require("conform").setup({
 	formatters_by_ft = {
 		markdown = { "oxfmt" },
-		javascript = { "oxfmt" },
-		javascriptreact = { "oxfmt" },
-		typescript = { "oxfmt" },
-		typescriptreact = { "oxfmt" },
+		javascript = { "oxfmt", "oxlint" },
+		javascriptreact = { "oxfmt", "oxlint" },
+		typescript = { "oxfmt", "oxlint" },
+		typescriptreact = { "oxfmt", "oxlint" },
 		lua = { "stylua" },
 		python = {
 			"ruff_fix",
@@ -966,7 +966,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			{ noremap = true }
 		)
 		vim.keymap.set("n", "<leader>p", function()
-			if client ~= nil and client.server_capabilities.documentFormattingProvider then
+			local has_oxfmt_config = vim.fs.root(0, { ".oxfmtrc.json", ".oxfmtrc.jsonc", "oxfmt.config.ts" }) ~= nil
+			local has_oxlint_config = vim.fs.root(0, { ".oxlintrc.json" }) ~= nil
+			if has_oxfmt_config or has_oxlint_config then
+				require("conform").format()
+			elseif client ~= nil and client.server_capabilities.documentFormattingProvider then
 				vim.lsp.buf.format({ async = true })
 			else
 				require("conform").format()

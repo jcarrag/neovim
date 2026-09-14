@@ -12,6 +12,7 @@
   dockerfile-language-server,
   typescript-go,
   oxfmt,
+  oxlint,
   pyright,
   ruff,
   eslint,
@@ -35,6 +36,7 @@ let
     vscode-js-debug
     vscode-extensions.ms-vscode.cpptools
     oxfmt
+    oxlint
     ruff
     eslint
     rust-analyzer
