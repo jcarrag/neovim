@@ -19,20 +19,20 @@ let
 
   archiveHash =
     {
-      "x86_64-linux" = "sha256-RpcREMm4ozYM4/31Q3Rn9MRH2tN61z2/gdZK9neeQQU=";
-      "aarch64-linux" = "sha256-YlhwrgkcbQ3uJVFNVFxwim6lDXy7UVSq8aqRI8z/M4s=";
+      "x86_64-linux" = "sha256-rgxLAeF6tzpKUienjqmebcvj5JlgAxWyJ1mk5M3dEd8=";
+      "aarch64-linux" = "";
     }
     .${system} or (throw "kotlin-lsp does not support ${system}");
 in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kotlin-lsp";
-  version = "262.4739.0";
+  version = "263.7084.0";
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
-    url = "https://download-cdn.jetbrains.com/kotlin-lsp/${finalAttrs.version}/${archiveFile finalAttrs.version}";
+    url = "https://download.jetbrains.com/language-server/kotlin-server/${finalAttrs.version}/${archiveFile finalAttrs.version}";
     hash = archiveHash;
   };
 
@@ -75,8 +75,14 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Official Kotlin LSP, by JetBrains";
     homepage = "https://github.com/Kotlin/kotlin-lsp";
-    license = with lib.licenses; [ asl20 unfreeRedistributable ];
-    platforms = [ "x86_64-linux" "aarch64-linux" ];
+    license = with lib.licenses; [
+      asl20
+      unfreeRedistributable
+    ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     mainProgram = "kotlin-lsp";
   };
 })
