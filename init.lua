@@ -102,6 +102,9 @@ vim.cmd("colorscheme material")
 
 -- auto-session
 require("auto-session").setup({
+	args_allow_single_directory = false,
+	git_use_branch_name = true,
+	log_level = "info",
 	suppressed_dirs = { "~/", "~/tmp", "~/Downloads", "/" },
 })
 
@@ -805,6 +808,7 @@ vim.api.nvim_set_keymap("n", "<leader>fw", "<cmd>Telescope telescope-cargo-works
 
 -- fzf
 vim.api.nvim_set_keymap("n", "<leader>m", "<cmd>FzfLua marks<cr>", { noremap = true })
+vim.api.nvim_set_keymap("n", "<C-s>", "<cmd>Telescope session-lens<cr>", { noremap = true })
 vim.api.nvim_set_keymap("n", "<C-g>", "<cmd>lua require('fzf-lua').git_files()<cr>", { noremap = true })
 -- a couple of necessary extra params here:
 -- 1. disable adding icons since it makes fzf 10x slower (https://github.com/ibhagwan/fzf-lua/issues/1005#issuecomment-1894367825)
